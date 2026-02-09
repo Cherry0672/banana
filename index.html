@@ -2,49 +2,70 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <title>家庭百道料理抽籤 🎉</title>
+  <title>🎉 家庭百道料理抽籤 🎉</title>
   <style>
     body {
       font-family: "PingFang TC","Microsoft JhengHei",sans-serif;
-      background: #fff8e1;
+      background: linear-gradient(#fff3e0, #ffe0b2);
       text-align: center;
       padding: 30px;
     }
-    h1 { color: #bf360c; }
+    h1 {
+      color: #b71c1c;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: #d84315;
+      margin-bottom: 20px;
+    }
     button {
-      font-size: 18px;
-      padding: 10px 22px;
-      background: #e64a19;
+      font-size: 24px;
+      padding: 14px 30px;
+      background: #c62828;
       color: #fff;
       border: none;
-      border-radius: 10px;
+      border-radius: 14px;
       cursor: pointer;
-      margin-top: 12px;
+      margin-top: 16px;
     }
-    button:hover { background: #d84315; }
-    select,input {
-      font-size: 16px;
-      padding: 6px 8px;
-      margin: 6px;
+    button:hover { background: #b71c1c; }
+    select, input {
+      font-size: 22px;
+      padding: 8px 12px;
+      margin: 10px;
+      border-radius: 8px;
     }
     .box {
-      max-width: 420px;
-      margin: 16px auto;
-      text-align: left;
+      max-width: 480px;
+      margin: 24px auto;
       background: #fff;
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
     }
     .box h3 {
-      margin: 6px 0;
-      color: #bf360c;
+      font-size: 26px;
+      color: #b71c1c;
+      margin-bottom: 10px;
+      text-align: center;
     }
-    ul { padding-left: 20px; }
+    ul {
+      padding-left: 0;
+      list-style: none;
+    }
+    li {
+      font-size: 24px;
+      padding: 8px 0;
+      border-bottom: 1px dashed #f0b27a;
+    }
   </style>
 </head>
 <body>
 
 <h1>🧨 家庭百道料理抽籤器 🧨</h1>
+<div class="subtitle">過年吃什麼，交給老天決定 😆</div>
 
 <div>
   抽幾道菜：
@@ -55,23 +76,18 @@
   類別：
   <select id="category">
     <option value="all">全部</option>
-    <option value="meat">葷食 / 家常</option>
+    <option value="meat">家常葷食</option>
     <option value="seafood">海鮮</option>
     <option value="vegetarian">素食</option>
     <option value="fastfood">速食 / 外食</option>
   </select>
 </div>
 
-<button onclick="drawDishes()">開始抽籤 🎲</button>
+<button onclick="drawDishes()">🎲 開始抽籤 🎲</button>
 
 <div class="box">
-  <h3>🍽️ 抽到的料理</h3>
+  <h3>🍽️ 今天要吃</h3>
   <ul id="pickedList"></ul>
-</div>
-
-<div class="box">
-  <h3>📜 剩餘菜單</h3>
-  <ul id="remainingList"></ul>
 </div>
 
 <script>
@@ -129,18 +145,15 @@ function drawDishes() {
   if (num > source.length) num = source.length;
 
   let picked = [];
-  let remaining = [...source];
+  let pool = [...source];
 
   for (let i = 0; i < num; i++) {
-    const idx = Math.floor(Math.random() * remaining.length);
-    picked.push(remaining.splice(idx, 1)[0]);
+    const idx = Math.floor(Math.random() * pool.length);
+    picked.push(pool.splice(idx, 1)[0]);
   }
 
   document.getElementById("pickedList").innerHTML =
-    picked.map(d => `<li>🍽️ ${d}</li>`).join("");
-
-  document.getElementById("remainingList").innerHTML =
-    remaining.map(d => `<li>${d}</li>`).join("");
+    picked.map(d => `<li>🎊 ${d}</li>`).join("");
 }
 </script>
 
